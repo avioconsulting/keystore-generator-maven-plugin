@@ -1,4 +1,4 @@
-name: Maven Build and release for mule-health-check-api
+name: Maven Build and release for keystore-generator-maven-plugin
 
 on:
   push:
