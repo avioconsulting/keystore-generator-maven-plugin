@@ -21,6 +21,7 @@ jobs:
     secrets: inherit
     with:
       app-version: ${{ needs.Build.outputs.app-version }}
+      publish-maven-central: true
 
   Post-Release:
     needs: [Build, Release]
