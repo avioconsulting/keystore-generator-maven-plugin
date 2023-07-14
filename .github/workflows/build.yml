@@ -11,17 +11,20 @@ on:
       - 'main'
 
 jobs:
-  Build-Maven:
+  Build:
     uses: avioconsulting/shared-workflows/.github/workflows/maven-build.yml@main
+    secrets: inherit
 
-  Release-Maven:
+  Release:
     needs: Build-Maven
     uses: avioconsulting/shared-workflows/.github/workflows/maven-release.yml@main
+    secrets: inherit
     with:
       app-version: ${{ needs.Build-Maven.outputs.app-version }}
 
-  Post-Release-Maven:
+  Post-Release:
     needs: [Build-Maven, Release-Maven]
     uses: avioconsulting/shared-workflows/.github/workflows/maven-post-release.yml@main
+    secrets: inherit
     with:
       app-version: ${{ needs.Build-Maven.outputs.app-version }}
