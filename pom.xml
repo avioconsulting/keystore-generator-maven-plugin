@@ -237,14 +237,20 @@
         <defaultGoal>deploy</defaultGoal>
         <plugins>
           <plugin>
-            <groupId>org.apache.maven.plugins</groupId>
-            <artifactId>maven-javadoc-plugin</artifactId>
+            <groupId>com.coderplus.maven.plugins</groupId>
+            <artifactId>copy-rename-maven-plugin</artifactId>
+            <version>1.0</version>
             <executions>
               <execution>
-                <id>attach-javadocs</id>
+                <id>rename-groovydoc</id>
+                <phase>verify</phase>
                 <goals>
-                  <goal>jar</goal>
+                  <goal>copy</goal>
                 </goals>
+                <configuration>
+                  <sourceFile>target/${project.build.finalName}-groovydoc.jar</sourceFile>
+                  <destinationFile>target/${project.build.finalName}-javadoc.jar</destinationFile>
+                </configuration>
               </execution>
             </executions>
           </plugin>
