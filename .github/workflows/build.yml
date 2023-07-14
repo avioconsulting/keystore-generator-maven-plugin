@@ -16,14 +16,14 @@ jobs:
     secrets: inherit
 
   Release:
-    needs: Build-Maven
+    needs: Build
     uses: avioconsulting/shared-workflows/.github/workflows/maven-release.yml@main
     secrets: inherit
     with:
       app-version: ${{ needs.Build-Maven.outputs.app-version }}
 
   Post-Release:
-    needs: [Build-Maven, Release-Maven]
+    needs: [Build, Release]
     uses: avioconsulting/shared-workflows/.github/workflows/maven-post-release.yml@main
     secrets: inherit
     with:
