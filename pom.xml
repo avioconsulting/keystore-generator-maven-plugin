@@ -145,22 +145,6 @@
           </execution>
         </executions>
       </plugin>
-      <plugin>
-        <groupId>org.codehaus.gmavenplus</groupId>
-        <artifactId>gmavenplus-plugin</artifactId>
-        <version>3.0.0</version>
-        <executions>
-          <execution>
-            <phase>package</phase>
-            <goals>
-              <goal>generateStubs</goal>
-              <goal>generateTestStubs</goal>
-              <goal>groovydoc-jar</goal>
-              <goal>groovydocTests-jar</goal>
-            </goals>
-          </execution>
-        </executions>
-      </plugin>
     </plugins>
   </build>
 
@@ -237,20 +221,16 @@
         <defaultGoal>deploy</defaultGoal>
         <plugins>
           <plugin>
-            <groupId>com.coderplus.maven.plugins</groupId>
-            <artifactId>copy-rename-maven-plugin</artifactId>
-            <version>1.0</version>
+            <groupId>com.bluetrainsoftware.maven</groupId>
+            <artifactId>groovydoc-maven-plugin</artifactId>
+            <version>2.1</version>
             <executions>
               <execution>
-                <id>rename-groovydoc</id>
-                <phase>verify</phase>
+                <id>attach-docs</id>
+                <phase>package</phase>
                 <goals>
-                  <goal>copy</goal>
+                  <goal>attach-docs</goal>
                 </goals>
-                <configuration>
-                  <sourceFile>target/${project.build.finalName}-groovydoc.jar</sourceFile>
-                  <destinationFile>target/${project.build.finalName}-javadoc.jar</destinationFile>
-                </configuration>
               </execution>
             </executions>
           </plugin>
