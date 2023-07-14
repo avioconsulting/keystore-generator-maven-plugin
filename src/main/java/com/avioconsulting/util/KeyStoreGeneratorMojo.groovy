@@ -16,6 +16,9 @@ import java.security.KeyStore
 import java.security.SecureRandom
 import java.security.cert.Certificate
 
+/**
+ *  Maven plugin to generate a keystore.
+ */
 @Mojo(name = 'generateKeystore')
 class KeyStoreGeneratorMojo extends AbstractMojo {
     @Parameter(required = true, defaultValue = '${keystore.generated.path}')
@@ -30,6 +33,11 @@ class KeyStoreGeneratorMojo extends AbstractMojo {
             property = 'keystore.generator.crypto.key')
     private String cryptoKey
 
+    /**
+     *
+     * @throws MojoExecutionException
+     * @throws MojoFailureException
+     */
     @Override
     void execute() throws MojoExecutionException, MojoFailureException {
         String usePassword = forcedKeyStorePassword
@@ -62,6 +70,12 @@ class KeyStoreGeneratorMojo extends AbstractMojo {
                  parts.join(separator))
     }
 
+
+    /**
+     *
+     * @param keystoreFile
+     * @param keystorePassword
+     */
     static void generateKeystore(File keystoreFile,
                                  String keystorePassword) {
         def keystore = KeyStore.getInstance('jks')
@@ -89,6 +103,10 @@ class KeyStoreGeneratorMojo extends AbstractMojo {
         stream.close()
     }
 
+    /**
+     *
+     * @return
+     */
     // Chrome no longer accepts certs without a subject name
     private static CertificateExtensions getCertExtensions() {
         def certificateExtensions = new CertificateExtensions()
@@ -100,6 +118,11 @@ class KeyStoreGeneratorMojo extends AbstractMojo {
         certificateExtensions
     }
 
+    /**
+     *
+     * @param password
+     * @return
+     */
     private String encryptForSecurePropertyPlaceholder(String password) {
         def keyBytes = cryptoKey.bytes
         // Mule uses the key as the IV
