@@ -14,18 +14,35 @@ jobs:
   Build:
     uses: avioconsulting/shared-workflows/.github/workflows/maven-build.yml@main
     secrets: inherit
+    permissions:
+      contents: read
+      checks: write
+      pull-requests: write
+    with:
+      java-version: '8'
 
   Release:
     needs: Build
+    if: >-
+      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+      needs.Build.outputs.app-version != '' &&
+      !endsWith(needs.Build.outputs.app-version, '-SNAPSHOT')
     uses: avioconsulting/shared-workflows/.github/workflows/maven-release.yml@main
     secrets: inherit
+    permissions:
+      contents: write
     with:
       app-version: ${{ needs.Build.outputs.app-version }}
       publish-maven-central: true
+      java-version: '8'
 
   Post-Release:
     needs: [Build, Release]
     uses: avioconsulting/shared-workflows/.github/workflows/maven-post-release.yml@main
     secrets: inherit
+    permissions:
+      contents: write
+      pull-requests: write
     with:
       app-version: ${{ needs.Build.outputs.app-version }}
+      java-version: '8'
