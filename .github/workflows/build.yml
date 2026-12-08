@@ -31,6 +31,7 @@ jobs:
     secrets: inherit
     permissions:
       contents: write
+      issues: write
     with:
       app-version: ${{ needs.Build.outputs.app-version }}
       publish-maven-central: true
